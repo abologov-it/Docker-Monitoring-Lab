@@ -12,6 +12,19 @@ services:
       - prometheus_data:/prometheus
     networks:
       - monitoring
+    depends_on:
+      - alertmanager
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    container_name: alertmanager
+    restart: unless-stopped
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    networks:
+      - monitoring
 
   node-exporter:
     image: prom/node-exporter:latest
